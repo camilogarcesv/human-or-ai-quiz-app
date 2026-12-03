@@ -1,0 +1,100 @@
+{
+  "title": "Human or AI?",
+  "defaultTimeSeconds": 15,
+  "rounds": [
+    {
+      "id": "photos",
+      "title": "Round 1: Photos",
+      "subtitle": "Real photo or AI-generated?",
+      "options": [
+        { "id": "human", "label": "Human", "icon": "user" },
+        { "id": "ai", "label": "AI", "icon": "bot" }
+      ],
+      "questions": [
+        {
+          "id": "p1",
+          "type": "image",
+          "image": "images/p1.webp",
+          "prompt": "Who made this photo?",
+          "correct": "ai",
+          "reveal": "Placeholder: generated with an AI image model."
+        },
+        {
+          "id": "p2",
+          "type": "image",
+          "image": "images/p2.webp",
+          "prompt": "Who made this photo?",
+          "correct": "human",
+          "reveal": "Placeholder: taken with a phone camera."
+        },
+        {
+          "id": "p3",
+          "type": "image",
+          "image": "images/p3.webp",
+          "prompt": "Who made this photo?",
+          "correct": "ai",
+          "reveal": "Placeholder: look closely at the hands."
+        }
+      ]
+    },
+    {
+      "id": "texts",
+      "title": "Round 2: Texts",
+      "subtitle": "Who wrote it?",
+      "options": [
+        { "id": "human", "label": "Human", "icon": "user" },
+        { "id": "ai", "label": "AI", "icon": "bot" }
+      ],
+      "questions": [
+        {
+          "id": "t1",
+          "type": "text",
+          "text": "Placeholder review: Great pizza, slow service. We waited 40 minutes but the crust was worth it. Would come back on a weekday.",
+          "prompt": "Human or AI?",
+          "correct": "human",
+          "reveal": "Placeholder: I wrote this one myself."
+        },
+        {
+          "id": "t2",
+          "type": "text",
+          "text": "Placeholder review: This charming bistro offers a delightful culinary journey, blending vibrant flavors with warm, attentive service. A true hidden gem!",
+          "prompt": "Human or AI?",
+          "correct": "ai",
+          "reveal": "Placeholder: written by a chatbot."
+        },
+        {
+          "id": "t3",
+          "type": "text",
+          "text": "Placeholder review: the soup was cold?? asked for another one and it came back colder lol. nice waiter tho",
+          "prompt": "Human or AI?",
+          "correct": "human"
+        }
+      ]
+    },
+    {
+      "id": "facts",
+      "title": "Round 3: Fact or AI hallucination?",
+      "subtitle": "Real fact or fake?",
+      "options": [
+        { "id": "real", "label": "Real", "icon": "check" },
+        { "id": "fake", "label": "Fake", "icon": "x" }
+      ],
+      "questions": [
+        { "id": "f1", "type": "text", "text": "Octopuses have three hearts.", "correct": "real" },
+        {
+          "id": "f2",
+          "type": "text",
+          "text": "Einstein won the Nobel Prize for his theory of relativity.",
+          "correct": "fake",
+          "reveal": "He won it for the photoelectric effect."
+        },
+        {
+          "id": "f3",
+          "type": "text",
+          "text": "Bananas are berries, but strawberries are not.",
+          "correct": "real"
+        }
+      ]
+    }
+  ]
+}

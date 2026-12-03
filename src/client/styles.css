@@ -1,0 +1,33 @@
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --color-ink: #0b0b1a;
+  --color-panel: #16162e;
+  --color-line: #2a2a4a;
+
+  /* Answer identities: Human = warm, AI = cool. Always paired with an icon + label. */
+  --color-human: #f59e0b;
+  --color-human-deep: #b45309;
+  --color-ai: #8b5cf6;
+  --color-ai-deep: #6d28d9;
+  --color-ai-glow: #22d3ee;
+  --color-real: #10b981;
+  --color-fake: #f43f5e;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-ink font-sans text-white antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
