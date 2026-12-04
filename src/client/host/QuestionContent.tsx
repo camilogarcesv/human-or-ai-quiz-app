@@ -19,9 +19,19 @@ export function QuestionContent({
       />
     );
   }
+  // Poems and longer passages get a smaller size so they fit a 720p projector without scrolling.
+  const text = question.text ?? '';
+  const long = text.split('\n').length > 4 || text.length > 200;
+  const size = compact
+    ? long
+      ? 'py-5 leading-tight text-[clamp(1.375rem,1.6vw,2.25rem)]'
+      : 'py-10 leading-snug text-[clamp(2.5rem,2.4vw,3rem)]'
+    : long
+      ? 'py-5 leading-tight text-[clamp(1.625rem,2.2vw,2.75rem)]'
+      : 'py-10 leading-snug text-[clamp(2.5rem,3.2vw,4rem)]';
   return (
     <blockquote
-      className={`mx-auto max-h-full max-w-[60ch] overflow-y-auto rounded-3xl bg-panel px-12 py-10 leading-snug font-medium ${compact ? 'text-[clamp(2.5rem,2.4vw,3rem)]' : 'text-[clamp(2.5rem,3.2vw,4rem)]'}`}
+      className={`mx-auto max-h-full max-w-[60ch] overflow-y-auto rounded-3xl bg-panel px-12 font-medium whitespace-pre-line ${size}`}
     >
       {question.text}
     </blockquote>

@@ -29,7 +29,7 @@ describe('HTTP server', () => {
 
   it('serves content images but never quiz.json', async () => {
     const { url } = await start();
-    expect((await fetch(`${url}/content/images/p1.webp`)).status).toBe(200);
+    expect((await fetch(`${url}/content/images/photo-1.webp`)).status).toBe(200);
     expect((await fetch(`${url}/content/quiz.json`)).status).toBe(404);
     expect((await fetch(`${url}/content/images/../quiz.json`)).status).toBe(404);
   });

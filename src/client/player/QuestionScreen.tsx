@@ -32,7 +32,9 @@ export function QuestionScreen({
 
       <div className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto">
         {question.text ? (
-          <p className="rounded-2xl bg-panel p-4 text-lg leading-snug">{question.text}</p>
+          <p className="rounded-2xl bg-panel p-4 text-lg leading-snug whitespace-pre-line">
+            {question.text}
+          </p>
         ) : (
           <p className="flex items-center justify-center gap-2 text-lg text-white/70">
             <Eye className="size-6" aria-hidden /> Look at the big screen

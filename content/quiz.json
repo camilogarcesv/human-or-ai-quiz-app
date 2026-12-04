@@ -14,26 +14,34 @@
         {
           "id": "p1",
           "type": "image",
-          "image": "images/p1.webp",
-          "prompt": "Who made this photo?",
+          "image": "images/photo-1.webp",
+          "prompt": "Real photo or AI-generated?",
           "correct": "ai",
-          "reveal": "Placeholder: generated with an AI image model."
+          "reveal": "AI! Made with Midjourney v6. The prompt asked for a \"Hasselblad still life photograph\". (Wikimedia Commons, public domain)"
         },
         {
           "id": "p2",
           "type": "image",
-          "image": "images/p2.webp",
-          "prompt": "Who made this photo?",
+          "image": "images/photo-2.webp",
+          "prompt": "Real photo or AI-generated?",
           "correct": "human",
-          "reveal": "Placeholder: taken with a phone camera."
+          "reveal": "Real photo! Grand Prismatic Spring, Yellowstone National Park. Photo: Carsten Steger, CC BY-SA 4.0, via Wikimedia Commons."
         },
         {
           "id": "p3",
           "type": "image",
-          "image": "images/p3.webp",
-          "prompt": "Who made this photo?",
+          "image": "images/photo-3.webp",
+          "prompt": "Real photo or AI-generated?",
+          "correct": "human",
+          "reveal": "Real photo! A dumbo octopus, seen by the NOAA Okeanos Explorer team during a deep-sea dive. (NOAA, public domain)"
+        },
+        {
+          "id": "p4",
+          "type": "image",
+          "image": "images/photo-4.webp",
+          "prompt": "Real photo or AI-generated?",
           "correct": "ai",
-          "reveal": "Placeholder: look closely at the hands."
+          "reveal": "AI! Made with the FLUX.1 Pro image model. (Wikimedia Commons, public domain)"
         }
       ]
     },
@@ -49,50 +57,61 @@
         {
           "id": "t1",
           "type": "text",
-          "text": "Placeholder review: Great pizza, slow service. We waited 40 minutes but the crust was worth it. Would come back on a weekday.",
+          "text": "I do not ask for gold or fame,\nFor crowds that cheer and call my name;\nGive me the hush of early snow,\nA lamp-lit window's quiet glow.\nLet others chase the bright and new,\nThe restless world, the endless view—\nBut leave me one long winter night\nOf books, and tea, and candlelight.",
           "prompt": "Human or AI?",
-          "correct": "human",
-          "reveal": "Placeholder: I wrote this one myself."
+          "correct": "ai",
+          "timeSeconds": 20,
+          "reveal": "AI! Claude (Anthropic) wrote this poem for this quiz, imitating early-1900s poets."
         },
         {
           "id": "t2",
           "type": "text",
-          "text": "Placeholder review: This charming bistro offers a delightful culinary journey, blending vibrant flavors with warm, attentive service. A true hidden gem!",
+          "text": "Climb the mountains and get their good tidings. Nature’s peace will flow into you as sunshine flows into trees. The winds will blow their own freshness into you, and the storms their energy, while cares will drop off like autumn leaves.",
           "prompt": "Human or AI?",
-          "correct": "ai",
-          "reveal": "Placeholder: written by a chatbot."
+          "correct": "human",
+          "timeSeconds": 20,
+          "reveal": "Human! John Muir, the naturalist, in \"Our National Parks\" (1901). He wrote it more than 120 years before ChatGPT."
         },
         {
           "id": "t3",
           "type": "text",
-          "text": "Placeholder review: the soup was cold?? asked for another one and it came back colder lol. nice waiter tho",
+          "text": "There is no task so small that it cannot be put off until tomorrow, and no tomorrow so busy that it cannot be put off again. The happiest man I know answers his letters only after the writer has forgotten the question. He has never yet been wrong.",
           "prompt": "Human or AI?",
-          "correct": "human"
+          "correct": "ai",
+          "timeSeconds": 20,
+          "reveal": "AI! Claude (Anthropic) wrote this for the quiz, in the style of Victorian humorists like Jerome K. Jerome."
         }
       ]
     },
     {
       "id": "facts",
       "title": "Round 3: Fact or AI hallucination?",
-      "subtitle": "Real fact or fake?",
+      "subtitle": "Real fact, or something an AI made up?",
       "options": [
         { "id": "real", "label": "Real", "icon": "check" },
         { "id": "fake", "label": "Fake", "icon": "x" }
       ],
       "questions": [
-        { "id": "f1", "type": "text", "text": "Octopuses have three hearts.", "correct": "real" },
+        {
+          "id": "f1",
+          "type": "text",
+          "text": "The James Webb Space Telescope took the very first picture of a planet outside our solar system.",
+          "correct": "fake",
+          "reveal": "Fake! Google's Bard AI claimed this in 2023. The first photo of a planet beyond our solar system was taken in 2004 by a telescope in Chile."
+        },
         {
           "id": "f2",
           "type": "text",
-          "text": "Einstein won the Nobel Prize for his theory of relativity.",
-          "correct": "fake",
-          "reveal": "He won it for the photoelectric effect."
+          "text": "Wombats produce cube-shaped poo.",
+          "correct": "real",
+          "reveal": "Real! The cubes form inside the wombat's intestine, whose walls have stiffer and softer sections (Yang et al., Soft Matter, 2021)."
         },
         {
           "id": "f3",
           "type": "text",
-          "text": "Bananas are berries, but strawberries are not.",
-          "correct": "real"
+          "text": "Geologists recommend eating at least one small rock per day.",
+          "correct": "fake",
+          "reveal": "Fake! Google's AI Overviews gave this advice in May 2024. Its source was a joke article from The Onion. Please don't eat rocks."
         }
       ]
     }

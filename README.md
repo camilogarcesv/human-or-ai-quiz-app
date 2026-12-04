@@ -110,8 +110,11 @@ npm run check-content
 - Formats: webp, png, jpg, gif, avif, svg. **Keep each under 400 KB** (`check-content` warns
   above that): phones load them on venue Wi-Fi. WebP at about 1600 px wide is a good target.
 - A missing image is an error at start-up.
-- The placeholders `p1`–`p3` were made with `npm run gen-placeholders`; replace them with real
-  photos.
+- Line breaks in `text` (`\n` in the JSON) are shown as written, e.g. for poems.
+- Where every question, image and text comes from (and its license) is listed in
+  [`content/SOURCES.md`](content/SOURCES.md). Keep it up to date when you change the quiz.
+- `npm run gen-placeholders` makes simple placeholder images (`p1`–`p3`) if you need to start
+  from scratch.
 
 ## Running the game
 
