@@ -1,0 +1,20 @@
+# Render Blueprint: one free web service running the Node server (no Docker needed).
+# New > Blueprint in the Render dashboard, pick this repo, then fill in the secrets it asks for.
+services:
+  - type: web
+    name: human-or-ai
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run check-content && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.23.5
+      # Asked for when the Blueprint is created; never committed.
+      - key: HOST_PASSWORD
+        sync: false
+      # Optional: the public URL for the QR code (e.g. https://human-or-ai.onrender.com).
+      # Leave empty and the QR code uses the address the host page was opened on.
+      - key: PUBLIC_URL
+        sync: false

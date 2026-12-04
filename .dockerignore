@@ -1,0 +1,12 @@
+.git
+.claude
+.env
+.env.*
+!.env.example
+node_modules
+dist
+results
+*.log
+.DS_Store
+Dockerfile
+.dockerignore
