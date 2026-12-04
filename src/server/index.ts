@@ -3,6 +3,10 @@ import { startServer } from './app.ts';
 import { loadConfig } from './config.ts';
 import { ContentError, loadContent } from './content.ts';
 import { logger } from './logger.ts';
+import { buildResults, writeResults } from './game/results.ts';
+import { HostAuth } from './realtime/host-auth.ts';
+import { GameRuntime } from './realtime/runtime.ts';
+import { attachGame } from './realtime/socket.ts';
 
 async function main(): Promise<void> {
   if (existsSync('.env')) process.loadEnvFile('.env');
@@ -21,10 +25,29 @@ async function main(): Promise<void> {
     'content loaded',
   );
 
+  const game = new GameRuntime(quiz, logger);
+
+  // Save the results as soon as the final screen is reached (they can also be downloaded there).
+  game.subscribe(({ previous, state }) => {
+    if (previous.phase === 'FINAL' || state.phase !== 'FINAL') return;
+    writeResults(config.resultsDir, buildResults(state, quiz, Date.now())).then(
+      (file) => logger.info({ event: 'results.saved', file }, 'results saved'),
+      (err: unknown) =>
+        logger.error({ event: 'results.save_failed', err }, 'could not save results'),
+    );
+  });
+
+  const hostAuth = new HostAuth(config.hostPassword);
   const server = await startServer({
     config,
     logger,
-    getHealth: () => ({ status: 'ok', players: 0, phase: 'LOBBY' }),
+    attachSockets: (io) =>
+      attachGame(io, { runtime: game, hostAuth, logger, joinUrl: config.publicUrl ?? null }),
+    getHealth: () => ({
+      status: 'ok',
+      players: game.state.players.length,
+      phase: game.state.phase,
+    }),
   });
 
   let shuttingDown = false;
@@ -34,6 +57,7 @@ async function main(): Promise<void> {
     logger.info({ event: 'server.shutdown', signal }, 'shutting down');
     const force = setTimeout(() => process.exit(1), 5000);
     force.unref();
+    game.dispose();
     server.close().then(
       () => process.exit(0),
       () => process.exit(1),

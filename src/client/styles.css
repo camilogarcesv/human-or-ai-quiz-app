@@ -18,7 +18,52 @@
   --color-ai-deep: #6d28d9;
   --color-ai-glow: #22d3ee;
   --color-real: #10b981;
-  --color-fake: #f43f5e;
+  --color-fake: #e11d48;
+
+  --animate-rise: rise 250ms ease-out both;
+  --animate-pop: pop 450ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-float: float 2.4s ease-in-out infinite;
+
+  @keyframes rise {
+    from {
+      transform: translateY(12px);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  @keyframes pop {
+    0% {
+      transform: scale(0.4);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+/* Respect "reduce motion": keep every state change, drop the movement. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
 }
 
 html,

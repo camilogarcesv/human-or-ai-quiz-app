@@ -74,7 +74,7 @@ export async function startServer(deps: AppDeps, port = deps.config.port): Promi
     const { createServer: createVite } = await import('vite');
     const vite = await createVite({
       configFile: path.join(config.rootDir, 'vite.config.ts'),
-      server: { middlewareMode: true, hmr: { server: httpServer } },
+      server: { middlewareMode: true, ws: { server: httpServer } },
       appType: 'spa',
     });
     app.use(vite.middlewares);
@@ -101,10 +101,13 @@ export async function startServer(deps: AppDeps, port = deps.config.port): Promi
     io,
     url,
     close: async () => {
-      await new Promise<void>((resolve) => io.close(() => resolve()));
       await closeVite?.();
-      if (httpServer.listening)
-        await new Promise<void>((resolve) => httpServer.close(() => resolve()));
+      // io.close() disconnects every socket and closes the HTTP server. Idle keep-alive
+      // connections would otherwise hold the close open until they time out.
+      await new Promise<void>((resolve) => {
+        io.close(() => resolve());
+        httpServer.closeAllConnections();
+      });
     },
   };
 }
