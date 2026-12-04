@@ -5,6 +5,7 @@
 import { useSyncExternalStore } from 'react';
 import type { AckResult, ClientEvent, HostView, Payload } from '../../shared/protocol.ts';
 import { syncClock } from '../lib/clock.ts';
+import { loadSoundSetting, saveSoundSetting, unlockAudio } from '../lib/sound.ts';
 import { createSocket, request, type GameSocket } from '../lib/socket.ts';
 
 const TOKEN_KEY = 'human-or-ai.hostToken';
@@ -16,6 +17,8 @@ export interface HostState {
   view: HostView | null;
   /** Short-lived message, e.g. a refused command. */
   toast: string | null;
+  /** Sound effects on the host screen (off by default). */
+  sound: boolean;
 }
 
 function readToken(): string | null {
@@ -42,6 +45,7 @@ class HostStore {
     authError: null,
     view: null,
     toast: null,
+    sound: loadSoundSetting(),
   };
   private readonly listeners = new Set<() => void>();
   private socket: GameSocket | null = null;
@@ -122,6 +126,13 @@ class HostStore {
   setPaused = (paused: boolean) => this.command('host:pause', { paused });
   restart = () => this.command('host:restart', {});
   kick = (playerId: string) => this.command('host:kick', { playerId });
+
+  toggleSound = (): void => {
+    const sound = !this.state.sound;
+    if (sound) unlockAudio();
+    saveSoundSetting(sound);
+    this.set({ sound });
+  };
 
   /** Fetches the results JSON and saves it as a file. */
   downloadResults = async (): Promise<void> => {

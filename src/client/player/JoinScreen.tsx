@@ -68,7 +68,7 @@ export function JoinScreen({
           placeholder="e.g. Ana"
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
-          className="h-16 rounded-2xl border-2 border-line bg-panel px-5 text-2xl font-semibold text-white placeholder:text-white/30 focus:border-white focus:outline-none"
+          className="h-16 rounded-2xl border-2 border-line bg-panel px-5 text-2xl font-semibold text-white placeholder:text-white/50 focus:border-white focus:outline-none"
         />
         <p id={errorId} className="min-h-6 text-base font-semibold text-human" role="alert">
           {error}

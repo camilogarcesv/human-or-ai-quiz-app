@@ -5,6 +5,8 @@ import {
   Play,
   RotateCcw,
   UserX,
+  Volume2,
+  VolumeX,
   type LucideIcon,
 } from 'lucide-react';
 import { useState, type MouseEvent } from 'react';
@@ -69,7 +71,7 @@ function Control({
   );
 }
 
-export function ControlsBar({ view }: { view: HostView }) {
+export function ControlsBar({ view, sound }: { view: HostView; sound: boolean }) {
   const [confirmRestart, setConfirmRestart] = useState(false);
   const [kickOpen, setKickOpen] = useState(false);
   const label = nextLabel(view);
@@ -107,6 +109,12 @@ export function ControlsBar({ view }: { view: HostView }) {
             onClick={() => void hostStore.downloadResults()}
           />
         )}
+        <Control
+          icon={sound ? Volume2 : VolumeX}
+          label={sound ? 'Sound on' : 'Sound off'}
+          shortcut="M"
+          onClick={hostStore.toggleSound}
+        />
         <Control icon={UserX} label="Kick" onClick={() => setKickOpen(true)} />
         <Control icon={RotateCcw} label="Restart" onClick={() => setConfirmRestart(true)} />
       </nav>

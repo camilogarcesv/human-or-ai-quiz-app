@@ -22,7 +22,7 @@ function VoteBar({
   const share = total > 0 ? votes / total : 0;
   return (
     <div
-      className={`flex flex-col gap-2 rounded-3xl px-6 py-4 transition-opacity duration-300 ${correct ? 'bg-panel ring-4 ring-white' : 'bg-panel/60 opacity-45'}`}
+      className={`flex flex-col gap-2 rounded-3xl px-6 py-4 transition-opacity duration-300 ${correct ? 'bg-panel ring-4 ring-white' : 'bg-panel/60 opacity-60'}`}
     >
       <div className="flex items-center justify-between gap-4">
         <span

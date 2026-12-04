@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import type { HostView } from '../../shared/protocol.ts';
 import { ConnectionBadge } from '../components/ConnectionBadge.tsx';
 import { preloadImages } from '../lib/preload.ts';
+import { playSting, unlockAudio } from '../lib/sound.ts';
 import { ControlsBar, nextLabel } from './ControlsBar.tsx';
 import { hostStore, useHostStore } from './host-store.ts';
 import { LeaderboardScreen } from './LeaderboardScreen.tsx';
@@ -13,15 +14,20 @@ import { RevealScreen } from './RevealScreen.tsx';
 import { RoundIntroScreen } from './RoundIntroScreen.tsx';
 import { StatsScreen } from './StatsScreen.tsx';
 
-/** Space / → = Next, P = pause/resume. Ignored while typing or while a dialog is open. */
+/** Space / → = Next, P = pause/resume, M = sound. Ignored while typing or in a dialog. */
 function useShortcuts(view: HostView | null): void {
   useEffect(() => {
     if (!view) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
       if (document.querySelector('dialog[open]')) return;
-      const target = event.target as HTMLElement;
-      if (target.closest('input, textarea, select, [contenteditable="true"]')) return;
+      const target = event.target;
+      if (
+        target instanceof Element &&
+        target.closest('input, textarea, select, [contenteditable="true"]')
+      ) {
+        return;
+      }
       const key = event.key.toLowerCase();
       if (key === ' ' || key === 'arrowright') {
         event.preventDefault();
@@ -35,6 +41,8 @@ function useShortcuts(view: HostView | null): void {
         !view.question.timer.closed
       ) {
         void hostStore.setPaused(!view.question.timer.paused);
+      } else if (key === 'm') {
+        hostStore.toggleSound();
       }
     };
     window.addEventListener('keydown', onKey);
@@ -42,7 +50,7 @@ function useShortcuts(view: HostView | null): void {
   }, [view]);
 }
 
-function Screen({ view }: { view: HostView }) {
+function Screen({ view, sound }: { view: HostView; sound: boolean }) {
   const { round, question, reveal, leaderboard, final } = view;
   switch (view.phase) {
     case 'LOBBY':
@@ -50,7 +58,9 @@ function Screen({ view }: { view: HostView }) {
     case 'ROUND_INTRO':
       return round ? <RoundIntroScreen round={round} /> : null;
     case 'QUESTION':
-      return question && round ? <QuestionScreen question={question} round={round} /> : null;
+      return question && round ? (
+        <QuestionScreen question={question} round={round} sound={sound} />
+      ) : null;
     case 'REVEAL':
       return question && round && reveal ? (
         <RevealScreen question={question} round={round} reveal={reveal} />
@@ -68,7 +78,7 @@ function Screen({ view }: { view: HostView }) {
 }
 
 export function HostApp() {
-  const { auth, authError, view, connection, toast } = useHostStore();
+  const { auth, authError, view, connection, toast, sound } = useHostStore();
   useShortcuts(auth === 'ok' ? view : null);
 
   useEffect(() => {
@@ -77,6 +87,24 @@ export function HostApp() {
   useEffect(() => {
     if (view?.imageUrls) preloadImages(view.imageUrls);
   }, [view?.imageUrls]);
+
+  // Browsers keep audio locked until a gesture; any click or key press unlocks it.
+  useEffect(() => {
+    if (!sound) return;
+    window.addEventListener('pointerdown', unlockAudio);
+    window.addEventListener('keydown', unlockAudio);
+    return () => {
+      window.removeEventListener('pointerdown', unlockAudio);
+      window.removeEventListener('keydown', unlockAudio);
+    };
+  }, [sound]);
+
+  // Sting only on a live QUESTION -> REVEAL change, not when a refreshed page lands on a reveal.
+  const previousPhase = useRef(view?.phase);
+  useEffect(() => {
+    if (sound && previousPhase.current === 'QUESTION' && view?.phase === 'REVEAL') playSting();
+    previousPhase.current = view?.phase;
+  }, [view?.phase, sound]);
 
   if (auth !== 'ok' || !view)
     return <PasswordGate error={authError} checking={auth === 'checking'} />;
@@ -102,7 +130,7 @@ export function HostApp() {
         </span>
       </header>
       <main key={screenKey} className="flex min-h-0 flex-1 flex-col pb-20">
-        <Screen view={view} />
+        <Screen view={view} sound={sound} />
       </main>
       {toast && (
         <div
@@ -112,7 +140,7 @@ export function HostApp() {
           {toast}
         </div>
       )}
-      <ControlsBar view={view} />
+      <ControlsBar view={view} sound={sound} />
     </div>
   );
 }
