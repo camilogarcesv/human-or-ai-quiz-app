@@ -44,6 +44,24 @@
       opacity: 1;
     }
   }
+  @keyframes grow {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes slide-rank {
+    from {
+      transform: translateY(var(--from-offset, 0));
+      opacity: var(--from-opacity, 1);
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
   @keyframes float {
     0%,
     100% {
