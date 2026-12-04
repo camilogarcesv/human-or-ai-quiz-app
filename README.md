@@ -152,10 +152,15 @@ The repo includes a [Render Blueprint](render.yaml) for a free web service using
 
 1. Push the repo to GitHub.
 2. In the Render dashboard: **New → Blueprint**, pick the repo.
-3. When asked, set `HOST_PASSWORD` (a long password you will type on the laptop). `PUBLIC_URL` is
-   optional: leave it empty, or set it to the service address, e.g.
-   `https://human-or-ai.onrender.com`.
-4. Wait for the deploy, then open `https://<your-service>.onrender.com/health`.
+3. When asked, set `HOST_PASSWORD` (a long password you will type on the laptop). **Leave
+   `PUBLIC_URL` empty**: the QR code then uses the address you open `/host` on.
+4. Wait for the deploy. Render shows the service address at the top of the service page. It
+   may have a suffix, e.g. `https://human-or-ai-xxxx.onrender.com`, so copy it from there
+   rather than guessing. Check `https://<that-address>/health`.
+
+If you ever set `PUBLIC_URL`, it must be that exact address, with `https://`. A wrong one sends
+phones to a page that loads forever. To change it, open the service's **Environment** tab, edit
+or delete the variable and save. Render restarts the service, which ends any game in progress.
 
 Build: `npm ci --include=dev && npm run check-content && npm run build`. Start: `npm start`.
 
@@ -186,6 +191,7 @@ as the unprivileged `node` user and has a health check on `/health`.
 | Server won't start: `HOST_PASSWORD is required` | Set it in `.env` (local) or the Render environment.                                 |
 | Server won't start: content error               | The message names the field in `quiz.json`; fix it and run `npm run check-content`. |
 | QR code opens `localhost` on phones             | Open the host page via the laptop's IP or public URL, or set `PUBLIC_URL`.          |
+| QR code opens a page that loads forever         | `PUBLIC_URL` is wrong: delete it in Render's Environment tab (or fix it) and save.  |
 | Phone says its seat is gone                     | The server restarted (or you pressed Restart and then it restarted). Join again.    |
 | "Too many tries" when signing in                | Sign-in allows 5 tries a minute per tab (30 for everyone); wait a minute.           |
 | Everything vanished mid-game                    | The server restarted (deploy, Render restart). Start again from the lobby.          |

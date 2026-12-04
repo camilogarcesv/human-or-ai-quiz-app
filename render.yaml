@@ -14,7 +14,9 @@ services:
       # Asked for when the Blueprint is created; never committed.
       - key: HOST_PASSWORD
         sync: false
-      # Optional: the public URL for the QR code (e.g. https://human-or-ai.onrender.com).
-      # Leave empty and the QR code uses the address the host page was opened on.
+      # Optional, and best left EMPTY on Render: the QR code then uses the address the host page
+      # was opened on, which is always right. Render may add a suffix to the service address
+      # (e.g. https://human-or-ai-xxxx.onrender.com), so don't guess it. If you do set it, copy
+      # the exact address from the service page, including https://.
       - key: PUBLIC_URL
         sync: false
