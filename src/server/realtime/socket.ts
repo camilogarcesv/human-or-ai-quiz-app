@@ -125,6 +125,12 @@ export function attachGame(io: GameServer, deps: GameSocketDeps): void {
   // --------------------------------------------------------------------------- binding
 
   function bindPlayer(socket: GameSocket, playerId: string): void {
+    const current = socket.data.playerId;
+    if (current && current !== playerId) {
+      // This socket switches seats: the seat it leaves is now offline.
+      unbindPlayer(socket);
+      runtime.dispatch({ type: 'disconnect', playerId: current });
+    }
     const previous = playerSockets.get(playerId);
     if (previous && previous !== socket) {
       // Same player opened elsewhere (second tab, or a new connection after sleep): last one wins.
@@ -284,6 +290,7 @@ export function attachGame(io: GameServer, deps: GameSocketDeps): void {
     socket.on('disconnect', (reason) => {
       eventLimiter.forget(socket.id);
       joinLimiter.forget(socket.id);
+      authLimiter.forget(socket.id); // ids are never reused; the global limit still applies
       const { playerId, role } = socket.data;
       if (playerId && playerSockets.get(playerId) === socket) {
         playerSockets.delete(playerId);

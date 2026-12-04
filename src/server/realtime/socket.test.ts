@@ -226,6 +226,23 @@ describe('reconnecting', () => {
       error: 'not_joined',
     });
   });
+
+  it('switching a socket to another seat releases the first one', async () => {
+    const h = await host();
+    const ana = await player('Ana');
+    const bob = await player('Bob');
+    bob.close();
+    await h.until((x) => x.host.players.find((p) => p.nickname === 'Bob')?.connected === false);
+    expect(await ana.emit('player:rejoin', { playerId: bob.playerId })).toEqual({ ok: true });
+    await h.until(
+      (x) =>
+        x.host.players.find((p) => p.nickname === 'Ana')?.connected === false &&
+        x.host.players.find((p) => p.nickname === 'Bob')?.connected === true,
+    );
+    // Closing the socket now disconnects Bob, not a stale Ana.
+    ana.close();
+    await h.until((x) => x.host.players.every((p) => !p.connected));
+  });
 });
 
 describe('kick and restart', () => {
